@@ -25,12 +25,54 @@ textarea,input{width:100%;padding:12px;border:2px solid #b7c5dc;border-radius:9p
 .result{padding:15px;border:1px solid var(--line);border-radius:12px;background:#0e1a30;margin:12px 0}.badgewall{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
 footer{text-align:center;color:#9baac5;padding:20px;font-size:.85rem}
 @media(max-width:600px){.wrap{padding:12px}.level{min-height:120px}}
+
+/* VISUAL UPGRADE: bold, illustrated mission-control look */
+body{background:radial-gradient(circle at 12% 8%,#40245f 0,transparent 28%),radial-gradient(circle at 88% 18%,#075b69 0,transparent 25%),linear-gradient(145deg,#080f20,#111a36 55%,#211536)}
+header{position:relative;overflow:hidden;padding:42px 18px 34px;background:linear-gradient(115deg,#111d3d 0%,#30204f 48%,#073f50 100%);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--teal),var(--pink),var(--yellow)) 1}
+header:before,header:after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(1px)}
+header:before{width:260px;height:260px;left:-75px;top:-130px;background:radial-gradient(circle,#ff6fb544,transparent 68%)}
+header:after{width:320px;height:320px;right:-100px;bottom:-220px;background:radial-gradient(circle,#48e0d044,transparent 68%)}
+header>*{position:relative;z-index:1}
+.kicker{display:inline-block;padding:7px 13px;border:1px solid #48e0d077;border-radius:99px;background:#071a2bbd}
+h1{text-shadow:0 5px 28px #0008}
+.wrap{position:relative}
+.panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#1b2c4bF2,#101a31F5);border:1px solid #58739c;box-shadow:0 18px 42px #0006, inset 0 1px #ffffff12}
+.panel:before{content:"";position:absolute;right:-75px;top:-90px;width:210px;height:210px;border-radius:50%;border:1px solid #48e0d022;box-shadow:0 0 0 18px #48e0d00b,0 0 0 38px #ff6fb508;pointer-events:none}
+.panel>*{position:relative;z-index:1}
+#home{background:radial-gradient(circle at 92% 6%,#7b4cc52a,transparent 32%),linear-gradient(145deg,#1a2d4d,#10192f)}
+.mission-art{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:center;margin:20px 0}
+.art-stage{min-height:175px;position:relative;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:18px;border:1px solid #6b83a9;background:radial-gradient(circle at 50% 40%,#4d3d83 0,#1a3150 58%,#102039 100%);overflow:hidden}
+.art-stage:before{content:"";position:absolute;width:150px;height:150px;border:2px dashed #48e0d077;border-radius:50%;box-shadow:0 0 0 17px #ff6fb511,0 0 35px #48e0d044}
+.art-orb{position:relative;display:grid;place-items:center;width:76px;height:76px;border-radius:22px;font-size:2.5rem;background:linear-gradient(145deg,#ffffff2b,#ffffff08);border:1px solid #ffffff55;box-shadow:0 10px 25px #0005;transform:rotate(-7deg)}
+.art-orb:nth-child(2){transform:translateY(-20px) rotate(8deg);background:linear-gradient(145deg,#48e0d044,#1b3150)}
+.art-orb:nth-child(3){transform:rotate(7deg);background:linear-gradient(145deg,#ff6fb544,#1b3150)}
+.art-copy{padding:8px 12px}.art-copy strong{display:block;font-size:1.1rem;color:var(--yellow);margin-bottom:5px}.art-copy p{margin:0;color:var(--muted);font-size:.92rem}
+.levels{gap:14px}
+.level{position:relative;overflow:hidden;min-height:170px;border:1px solid #657ba4;background:linear-gradient(150deg,#263d62,#172743);box-shadow:0 8px 18px #0003}
+.level:before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-40px;top:-45px;background:radial-gradient(circle,#48e0d033,transparent 70%)}
+.level:nth-child(2){background:linear-gradient(150deg,#45305f,#202344)}
+.level:nth-child(3){background:linear-gradient(150deg,#174b59,#182a47)}
+.level:nth-child(4){background:linear-gradient(150deg,#5a3157,#252343)}
+.level:nth-child(5){background:linear-gradient(150deg,#315443,#192b40)}
+.level .emoji{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:17px;background:#ffffff17;border:1px solid #ffffff2b;box-shadow:0 6px 14px #0003;font-size:1.8rem}
+.level b{font-size:.78rem;letter-spacing:.12em;color:var(--yellow)}
+.level small{display:block;margin-top:7px}
+.btn{transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);box-shadow:0 7px 18px #0004}
+.btn.primary{background:linear-gradient(100deg,#48e0d0,#a1f2d7);box-shadow:0 5px 18px #48e0d033}
+.eyebrow{display:inline-block;padding:5px 10px;border-radius:99px;background:#48e0d018;border:1px solid #48e0d044}
+.progress{height:13px;border:1px solid #53698b;padding:2px;background:#0b1427}
+.progress span{border-radius:99px}
+.q{box-shadow:0 8px 22px #0002;border:1px solid #d9e3f4}
+.callout{background:linear-gradient(100deg,#293b5c,#26304f);border-left-color:var(--pink)}
+.badge{background:linear-gradient(110deg,#332c5c,#173d4c);border-color:#8b80c5}
+@media(max-width:650px){.mission-art{grid-template-columns:1fr}.art-stage{min-height:135px}.level{min-height:145px}}
+
 </style>
 </head>
 <body>
 <header><div class="kicker">VPrepWV • HEALTH • WEEK 17</div><h1>DESTRUCTIVE <span>HABITS</span><br>CHALLENGE</h1><p>Five missions. Five badges. One goal: make informed, safer decisions and know where to find help.</p></header>
 <div class="wrap"><div class="top"><span id="status">MISSION CONTROL • 0 OF 5 LEVELS COMPLETE</span><span id="badgeCount">🏅 0 / 5 BADGES</span></div><div class="progress"><span id="bar"></span></div>
-<section class="panel" id="home"><div class="eyebrow">Your mission begins here</div><h2>Welcome, Health Decision Champion!</h2><p class="muted">Work through each level in order. Read the situation, think critically, and choose or write a safer response. Complete each challenge to earn its badge. Finish the final boss to complete your mission.</p><div class="callout"><b>Remember:</b> This is a learning activity, not a test of personal experience. Use the fictional situations. You never need to share private information about yourself or someone you know.</div><div class="levels" id="levelButtons"></div><button class="btn primary" onclick="startNext()">▶ Continue Mission</button></section>
+<section class="panel" id="home"><div class="eyebrow">Your mission begins here</div><h2>Welcome, Health Decision Champion!</h2><p class="muted">Work through each level in order. Read the situation, think critically, and choose or write a safer response. Complete each challenge to earn its badge. Finish the final boss to complete your mission.</p><div class="mission-art"><div class="art-stage" aria-label="Health mission icons"><span class="art-orb">🧠</span><span class="art-orb">🛡️</span><span class="art-orb">❤️</span></div><div class="art-copy"><strong>YOUR ROAD TO BETTER DECISIONS</strong><p>Investigate the risks. Build confidence. Practice safer choices. Find the support that helps people move forward.</p><div class="badgewall"><span class="badge">⚡ THINK</span><span class="badge">🔎 INVESTIGATE</span><span class="badge">🏆 LEVEL UP</span></div></div></div><div class="callout"><b>Remember:</b> This is a learning activity, not a test of personal experience. Use the fictional situations. You never need to share private information about yourself or someone you know.</div><div class="levels" id="levelButtons"></div><button class="btn primary" onclick="openLevel(0)">🚀 Start Mission</button></section>
 <section class="panel" id="game" hidden><div class="eyebrow" id="gameKicker">LEVEL 1</div><h2 id="gameTitle"></h2><p class="muted" id="gameIntro"></p><div id="challenge"></div><div id="gameFeedback" class="feedback" aria-live="polite"></div><button class="btn" onclick="goHome()">← Mission Map</button><button class="btn primary" id="completeBtn" disabled onclick="completeLevel()">Complete Level & Earn Badge →</button></section>
 <section class="panel" id="boss" hidden><div class="eyebrow">FINAL BOSS • APPLY WHAT YOU KNOW</div><h2>🚨 The Weekend Decision</h2><p class="muted">A fictional student is at a party. Some people are drinking, someone offers a vape, and another person offers a prescription pill that was not prescribed to them. A friend becomes seriously ill and asks for help.</p><div class="callout"><b>Your mission:</b> Identify risks, choose safer actions, and connect the situation to support.</div>
 <label for="boss1">1. Identify two risky behaviors in this situation.</label><textarea id="boss1" placeholder="One risk is... Another risk is..."></textarea>
