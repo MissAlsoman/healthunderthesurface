@@ -115,21 +115,6 @@ function makeReport(){const r=$('report');r.hidden=false;const answers=['boss1',
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 renderMap();
-// Attach the start control explicitly instead of relying on inline HTML handlers.
-document.addEventListener('DOMContentLoaded', function () {
-  const start = document.getElementById('startMission');
-  if (start) start.addEventListener('click', function (event) {
-    event.preventDefault();
-    try { openLevel(0); }
-    catch (error) {
-      const home = document.getElementById('home');
-      const note = document.createElement('p');
-      note.className = 'callout';
-      note.textContent = 'The mission could not start. Please refresh the page and try again. (' + error.message + ')';
-      home.appendChild(note);
-    }
-  });
-});
 const startNow = document.getElementById('startMission');
 if (startNow) startNow.addEventListener('click', function (event) {
   event.preventDefault();
