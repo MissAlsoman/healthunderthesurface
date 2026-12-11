@@ -72,7 +72,7 @@ h1{text-shadow:0 5px 28px #0008}
 <body>
 <header><div class="kicker">VPrepWV • HEALTH • WEEK 17</div><h1>DESTRUCTIVE <span>HABITS</span><br>CHALLENGE</h1><p>Five missions. Five badges. One goal: make informed, safer decisions and know where to find help.</p></header>
 <div class="wrap"><div class="top"><span id="status">MISSION CONTROL • 0 OF 5 LEVELS COMPLETE</span><span id="badgeCount">🏅 0 / 5 BADGES</span></div><div class="progress"><span id="bar"></span></div>
-<section class="panel" id="home"><div class="eyebrow">Your mission begins here</div><h2>Welcome, Health Decision Champion!</h2><p class="muted">Work through each level in order. Read the situation, think critically, and choose or write a safer response. Complete each challenge to earn its badge. Finish the final boss to complete your mission.</p><div class="mission-art"><div class="art-stage" aria-label="Health mission icons"><span class="art-orb">🧠</span><span class="art-orb">🛡️</span><span class="art-orb">❤️</span></div><div class="art-copy"><strong>YOUR ROAD TO BETTER DECISIONS</strong><p>Investigate the risks. Build confidence. Practice safer choices. Find the support that helps people move forward.</p><div class="badgewall"><span class="badge">⚡ THINK</span><span class="badge">🔎 INVESTIGATE</span><span class="badge">🏆 LEVEL UP</span></div></div></div><div class="callout"><b>Remember:</b> This is a learning activity, not a test of personal experience. Use the fictional situations. You never need to share private information about yourself or someone you know.</div><div class="levels" id="levelButtons"></div><button class="btn primary" onclick="openLevel(0)">🚀 Start Mission</button></section>
+<section class="panel" id="home"><div class="eyebrow">Your mission begins here</div><h2>Welcome, Health Decision Champion!</h2><p class="muted">Work through each level in order. Read the situation, think critically, and choose or write a safer response. Complete each challenge to earn its badge. Finish the final boss to complete your mission.</p><div class="mission-art"><div class="art-stage" aria-label="Health mission icons"><span class="art-orb">🧠</span><span class="art-orb">🛡️</span><span class="art-orb">❤️</span></div><div class="art-copy"><strong>YOUR ROAD TO BETTER DECISIONS</strong><p>Investigate the risks. Build confidence. Practice safer choices. Find the support that helps people move forward.</p><div class="badgewall"><span class="badge">⚡ THINK</span><span class="badge">🔎 INVESTIGATE</span><span class="badge">🏆 LEVEL UP</span></div></div></div><div class="callout"><b>Remember:</b> This is a learning activity, not a test of personal experience. Use the fictional situations. You never need to share private information about yourself or someone you know.</div><div class="levels" id="levelButtons"></div><button class="btn primary" id="startMission" type="button">🚀 Start Mission</button></section>
 <section class="panel" id="game" hidden><div class="eyebrow" id="gameKicker">LEVEL 1</div><h2 id="gameTitle"></h2><p class="muted" id="gameIntro"></p><div id="challenge"></div><div id="gameFeedback" class="feedback" aria-live="polite"></div><button class="btn" onclick="goHome()">← Mission Map</button><button class="btn primary" id="completeBtn" disabled onclick="completeLevel()">Complete Level & Earn Badge →</button></section>
 <section class="panel" id="boss" hidden><div class="eyebrow">FINAL BOSS • APPLY WHAT YOU KNOW</div><h2>🚨 The Weekend Decision</h2><p class="muted">A fictional student is at a party. Some people are drinking, someone offers a vape, and another person offers a prescription pill that was not prescribed to them. A friend becomes seriously ill and asks for help.</p><div class="callout"><b>Your mission:</b> Identify risks, choose safer actions, and connect the situation to support.</div>
 <label for="boss1">1. Identify two risky behaviors in this situation.</label><textarea id="boss1" placeholder="One risk is... Another risk is..."></textarea>
@@ -113,5 +113,26 @@ function openBoss(){show('boss');$('bar').style.width=(done.filter(Boolean).leng
 function finishBoss(){const ids=['boss1','boss2','boss3','boss4','boss5'];const missing=ids.filter(id=>$(id).value.trim().length<8);const f=$('bossFeedback');if(missing.length){f.textContent='Complete each response with at least a sentence before submitting.';f.className='feedback bad';$(missing[0]).focus();return}bossDone=true;f.textContent='Final mission complete! Your answers are ready for your completion summary.';f.className='feedback good';$('finish').hidden=false;$('finalBadges').innerHTML=levels.map(l=>'<span class="badge">'+l.badge+'</span>').join('');show('finish');$('bar').style.width='100%'}
 function makeReport(){const r=$('report');r.hidden=false;const answers=['boss1','boss2','boss3','boss4','boss5'].map((id,i)=>'<p><b>'+['Risks','Consequence','Refusal','Emergency response','Source of help'][i]+':</b> '+escapeHtml($(id).value)+'</p>').join('');r.innerHTML='<h3>Week 17 Completion Summary</h3><p><b>Health Decision Champion • All five badges earned</b></p>'+answers+'<p><b>Reflection:</b> '+escapeHtml($('reflection').value||'Not entered')+'</p><p>Take a screenshot of this summary and submit it in Canvas, following your teacher’s directions.</p>';r.scrollIntoView({behavior:'smooth'})}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 renderMap();
+// Attach the start control explicitly instead of relying on inline HTML handlers.
+document.addEventListener('DOMContentLoaded', function () {
+  const start = document.getElementById('startMission');
+  if (start) start.addEventListener('click', function (event) {
+    event.preventDefault();
+    try { openLevel(0); }
+    catch (error) {
+      const home = document.getElementById('home');
+      const note = document.createElement('p');
+      note.className = 'callout';
+      note.textContent = 'The mission could not start. Please refresh the page and try again. (' + error.message + ')';
+      home.appendChild(note);
+    }
+  });
+});
+const startNow = document.getElementById('startMission');
+if (startNow) startNow.addEventListener('click', function (event) {
+  event.preventDefault();
+  openLevel(0);
+});
 </script></body></html>
